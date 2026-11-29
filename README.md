@@ -1,114 +1,50 @@
-<div align="center">
+# VolMon v2.5.0 (`VM`) — Rust + Tauri v2 Native Suite
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Resources/branding/loweffort_digital/svg/le_lockup_horizontal.svg">
-  <source media="(prefers-color-scheme: light)" srcset="Resources/branding/loweffort_digital/svg/le_lockup_horizontal_light.svg">
-  <img alt="Low Effort Digital — Development Studios" src="Resources/branding/loweffort_digital/svg/le_lockup_horizontal.svg" width="440">
-</picture>
+**Rust + Tauri v2 APFS Volume Analyzer, Top 50 Folder Sunburst, External Offload, Archive & Git Worktree Suite — by [Low Effort Digital](https://loweffort.digital).**
 
-<br/><br/>
-
-<img src="Resources/branding/app_icon_512.png" alt="VolMon Logo" width="112" height="112" />
-
-# VolMon for macOS (v2.1.0)
-
-**Native macOS Drive Space Telemetry, Large File & Folder Explorer, External Storage Offload Router, Structured Backup & Archive Builder & Smart Cleanup Suite**
-
-[![Swift 6.0](https://img.shields.io/badge/Swift-6.0-orange.svg)](https://swift.org)
-[![Platform](https://img.shields.io/badge/Platform-macOS%2014.0%2B-purple.svg)](https://www.apple.com/macos)
-[![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](LICENSE)
-[![Download Latest DMG](https://img.shields.io/badge/Download-VolMon.dmg-8B5CF6.svg)](https://github.com/LowEffortDigital/VolMon/releases/latest/download/VolMon.dmg)
-
-<img src="docs/screenshots/app_store_feature_banner.png" alt="VolMon v2.0.0 Showcase Banner" width="100%" />
-
-</div>
+VolMon v2.5.0 introduces a high-throughput Rust + Tauri v2 storage engine across macOS and iOS (~4.9 MB native binary) with exact POSIX physical-block (`st_blocks * 512`) footprint accounting, inode (`st_dev, st_ino`) hardlink & APFS clone deduplication, default-off CloudStorage hydration protection (iCloud, Dropbox, OneDrive, Google Drive), interactive Top 50 Non-Overlapping Folder Ring Gauge & Sunburst drill-down, unified per-page Volume Switcher with already-offloaded guards, non-blocking Git & worktree discovery, direct `.tar.gz` archive streaming, 3-column Storage Flow Map, and desktop HUD cards.
 
 ---
 
-## Overview
+## Downloads
 
-**VolMon** (`MacVolumeManager`) brings pro-grade storage telemetry, multi-gigabyte file & folder inspection, transparent external drive offloading, deterministic backup/archive structuring, and safe cache cleanup to macOS—wrapped in the signature **Low Effort Digital** Liquid Glass aesthetic alongside [**PerfMon**](https://github.com/LowEffortDigital/PerfMon), [**EventMon**](https://github.com/LowEffortDigital/EventMon), and [**WebMon**](https://github.com/LowEffortDigital/WebMon).
-
----
-
-## Key Features
-
-### 1. Drive Space Telemetry & Large Files / Folders Explorer
-- Inspects mounted **APFS boot drives**, **Thunderbolt / USB4 NVMe SSDs**, and **SMB / NAS shares** with live used, free, and purgeable capacity plus 5 storage categories:
-  - **Apps & Frameworks** (`/Applications`, Xcode runtimes, SDK bundles)
-  - **Developer & Caches** (`DerivedData`, `CoreSimulator`, `node_modules`, HuggingFace/Ollama model weights)
-  - **Media & Creative** (4K/8K ProRes masters, Logic Pro sessions, Lightroom catalogs)
-  - **Documents & Datasets** (Parquet warehouses, SQLite snapshots, project trees)
-  - **Archives & Installers** (`.dmg`, `.pkg`, `.tar.gz`, `.ipsw`, Time Machine & cold snapshots)
-- **Sortable, Resizable & Moveable Columns**: Click any column header (`★`, `Status`, `Name`, `Category`, `Kind`, `Size`, `% Drive`, `Items`, `Volume`, `Last Accessed`, `Action Plan`, `Full Path`) to sort ascending/descending, drag headers to reorder, drag dividers to resize width, or customize columns from the **Columns** menu.
-- **Split Storage Item Inspector**: Inspect any file or directory in **General & Space**, **Offload / Archive / Clean Actions**, or **XML & JSON Manifest** view.
-
-<img src="docs/screenshots/01_Large_Files_Explorer.png" alt="Large Files and Folders Explorer" width="100%" />
-
-### 2. 3-Column Interactive Storage Flow Map & Directory Hierarchy Tree
-- Visualizes storage allocation with smooth cubic Bezier curves across 3 columns:
-  1. **Mounted Volumes & Containers** (`Macintosh HD`, `ThunderBlade X8 NVMe`, `Studio Archive Vault NAS`)
-  2. **Storage Categories & Hot Directories** (`Apps`, `Developer`, `Media`, `Documents`, `Archives`)
-  3. **Action & Destination Tiers** (`Keep on Fast NVMe`, `Offload to External`, `Backup & Archive`, `Delete / Clean Up`)
-- Click any volume, category, or action tier node to isolate its flow links, or switch to the proportional **Directory Space Hierarchy Tree**.
-
-<img src="docs/screenshots/02_Storage_Flow_Map.png" alt="Storage Flow Map" width="100%" />
-
-### 3. External Storage Offload Planner & Symlink Router
-- Offload multi-gigabyte folders and files to external Thunderbolt/USB4 SSDs or NAS volumes using 3 selectable strategies:
-  - **Move & Symlink Back (Transparent)**: Relocates heavy folders to external storage and creates a POSIX symlink at the original path so Xcode, Final Cut, Logic, or LLM runners keep working seamlessly.
-  - **Copy & Verify Only (Mirror)**: Copies data to external storage and verifies SHA-256 digests without removing the local copy.
-  - **Move & Leave `.volman-stub`**: Moves cold directories to external storage and leaves a lightweight JSON receipt stub for 1-click restoration.
-
-<img src="docs/screenshots/03_Offload_And_Archive.png" alt="External Storage Offload and Archive Builder" width="100%" />
-
-### 4. Structured Backup / Archive Builder & Smart Cleanup Suite
-- **Backup & Archive Structure**: Automatically organizes cold projects and datasets into deterministic dated hierarchies (`VolMan_Archive/YYYY/YYYY-MM/Category/Item`, `Category/YYYY-MM/SourceVolume/Item`, or `Snapshot_YYYY-MM-DD/Category/Item`) with a verified SHA-256 `archive_manifest.json` index.
-- **Smart Delete & Cleanup Reclaim Suite**: Reclaims space across 6 rule groups (Xcode DerivedData & Simulators, Package Manager Caches, User App/Browser Caches, Orphaned `.dmg`/`.pkg` Installers, Diagnostic Logs, Stale Downloads) protected by `SystemPathGuard` (which hardware-locks `/System`, `/Library`, `/Applications`, and `/usr`) and defaults to reversible **Move to macOS Trash** or **Dry-Run Simulation**.
-
-### 5. Floating Liquid Glass Desktop HUD Widgets, Card Gallery & 9 Studio Themes
-- **4 Built-in Desktop HUDs**:
-  - **All-in-One Volume HUD**
-  - **Live Space & Purgeable HUD**
-  - **Large File & Growth Radar HUD**
-  - **External Offload & Archive HUD**
-- **Card Widget Gallery**: Six selectable Card presets (`Volume Capacity`, `Reclaimable & Offload`, `Storage Category Mix`, `Developer & Caches`, `Media & ProRes`, `Backup & Archives`) and eight graph styles (`Grid Chart`, `Sparkline`, `Bar Gauges`, `Numeric Only`, `History Bars`, `Stacked Categories`, `Category Ring`, `Dual Area`).
-- **9 Signature Themes**: `Follow System`, `Dark Mode`, `Light Mode`, `Brand Purple`, `Hot Pink`, `Amber Gold`, `Cyber Cyan`, `Emerald Green`, and `Monochrome` with live Dock icon switching (`VM`, `VO`, `LE`).
-
-<img src="docs/screenshots/04_Smart_Cleanup_And_HUDs.png" alt="Smart Cleanup and Desktop HUD Widgets" width="100%" />
+- **macOS Universal/Apple Silicon Disk Image (`.dmg`, macOS 14+)**: [https://github.com/LowEffortDigital/VolMon/releases/latest/download/VolMon.dmg](https://github.com/LowEffortDigital/VolMon/releases/latest/download/VolMon.dmg)
+- **All Releases**: [https://github.com/LowEffortDigital/VolMon/releases](https://github.com/LowEffortDigital/VolMon/releases)
+- **Product Overview & Documentation**: [https://loweffort.digital/volmon.html](https://loweffort.digital/volmon.html)
 
 ---
 
-## Installation & Building from Source
+## What's New in v2.5 (`v2.5.0`, Build 50)
 
-### Direct Download (`.dmg`)
-Download the latest universal macOS disk image from GitHub Releases:
-- [**Download VolMon.dmg (v2.1.0)**](https://github.com/LowEffortDigital/VolMon/releases/latest/download/VolMon.dmg)
-
-### Build from Source
-```bash
-git clone https://github.com/Facelesswhite/VolMon.git
-cd VolMon
-./Scripts/generate_icns.sh
-./Scripts/build_app.sh
-./Scripts/package_dmg.sh
-open dist/VolMon.app
-```
-
-### Run Unit Tests
-```bash
-swift test
-```
+- **Unified Rust + Tauri v2 Architecture**: Re-engineered with a shared native Rust core (`rustc 1.100`, `tauri v2`, Mach/BSD/POSIX C FFI) targeting both **macOS 14+** and **iOS / iPadOS 16+** from a single high-performance codebase.
+- **Ultra-Lightweight Footprint**: Native release binary reduced to ~5–9 MB with sub-millisecond IPC, minimal RSS footprint, and near-zero idle CPU overhead.
+- **Desktop HUD & Multi-Monitor Parity**: Borderless Liquid Glass desktop HUD windows with `kCGDesktopIconWindowLevel + 2` wallpaper pinning or `NSFloatingWindowLevel` always-on-top mode, magnetic `16pt` desktop grid snapping (`18pt` screen margin), click-through support, and Dock-free accessory mode (`NSApplicationActivationPolicyAccessory`).
+- **Low Effort Suite Style Sync**: Instant cross-app synchronization (`~/Library/Application Support/LowEffortSuite/theme_sync.json`) of 9 Studio Color Themes, custom accent swatches, suite monograms (`PM`, `EM`, `VM`, `WM`), and HUD opacity across **PerfMon**, **EventMon**, **VolMon**, and **WebMon**.
 
 ---
 
-## Documentation & Privacy
-- [**Complete Feature Guide (`FEATURE_GUIDE.md`)**](FEATURE_GUIDE.md)
-- [**Privacy Policy (`PRIVACY.md`)**](PRIVACY.md) — 100% local volume & file inspection; zero file metadata ever leaves your Mac.
-- [**MIT License (`LICENSE`)**](LICENSE)
+## Highlighted Capabilities
 
-### Optional Card widget gallery (2.0)
+- **Rust + Tauri v2 Storage Engine**
+- **~4.9 MB Native Binary Footprint**
+- **Top 50 Folder Ring Gauge & Sunburst**
+- **Exact POSIX st_blocks Footprints**
+- **APFS & Purgeable Space Telemetry**
+- **Unified Per-Page Volume Switcher**
+- **Already-Offloaded Folder Guard**
+- **Inode & Symlink Deduplication**
+- **Cloud Storage Hydration Guard**
+- **Git & Linked Worktrees Manager**
+- **Direct Compressed .tar.gz Streaming**
+- **External Symlink Offload Planner**
+- **3-Column Storage Flow Map**
+- **12 Storage HUD Card Styles**
+- **Low Effort Suite Theme Sync**
+- **Zero External Telemetry**
 
-Six selectable previews and eight storage graph styles complement the Classic HUDs.
+---
 
-![VolMon native Card previews — sample data](docs/screenshots/06_Widget_Cards.png)
+## Privacy & License
+
+- **100% On-Device Execution**: Zero cloud accounts required, zero third-party analytics SDKs, and zero PII harvesting. See [PRIVACY.md](PRIVACY.md) and [FEATURE_GUIDE.md](FEATURE_GUIDE.md).
+- Licensed under the [MIT License](LICENSE) — Copyright © 2026 Low Effort Design Studios / Low Effort Digital.

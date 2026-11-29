@@ -35,9 +35,9 @@
 
 ## 5. Structured Backup & Archive Builder
 - Choose from three deterministic archive folder hierarchy templates:
-  - `VolMan_Archive/YYYY/YYYY-MM/Category/Item`
-  - `VolMan_Archive/Category/YYYY-MM/SourceVolume/Item`
-  - `VolMan_Archive/Snapshot_YYYY-MM-DD/Category/Item`
+  - `VolMon_Archive/YYYY/YYYY-MM/Category/Item`
+  - `VolMon_Archive/Category/YYYY-MM/SourceVolume/Item`
+  - `VolMon_Archive/Snapshot_YYYY-MM-DD/Category/Item`
 - Choose between **Structured Folder Hierarchy + Manifest**, **Compressed `.tar.gz` Archive Bundle**, or **ZIP Archive + SHA-256 Index**.
 - Live destination tree preview and SHA-256 `archive_manifest.json` catalog.
 
