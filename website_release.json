@@ -2,6 +2,7 @@
   "app": "volmon",
   "name": "VolMon",
   "version": "v2.5.0",
+  "build": 57,
   "tagline": "Native APFS Volume Analyzer, Top 50 Folder Sunburst, Smart Cleanup, External Offload, Archive & Git Worktree Suite",
   "short_description": "A blazing-fast (~4.9 MB) native macOS & iOS APFS storage analyzer with parallel POSIX physical-block (`st_blocks * 512`) scanning, Top 50 Non-Overlapping Folder Ring Gauge & Concentric Sunburst, APFS clone/hardlink deduplication, CloudStorage hydration guards, Smart Cleanup with Advanced Mode audit log, Git & linked worktree manager, streaming `.tar.gz` archive builder, external symlink offload, and desktop storage HUDs.",
   "spotlight_description": "VolMon v2.5.0 delivers high-throughput storage intelligence across macOS and iOS (~4.9 MB native binary) with exact POSIX physical-block (`st_blocks * 512`) footprint accounting, inode (`st_dev, st_ino`) hardlink & APFS clone deduplication, default-off CloudStorage hydration protection (iCloud, Dropbox, OneDrive, Google Drive), interactive Top 50 Non-Overlapping Folder Ring Gauge & Sunburst drill-down, unified per-page Volume Switcher with already-offloaded guards, non-blocking Git & worktree discovery, direct `.tar.gz` archive streaming, 3-column Storage Flow Map, and desktop HUD cards.",

@@ -14,7 +14,7 @@ VolMon v2.5.0 delivers high-throughput multi-threaded storage intelligence acros
 
 ---
 
-## What's New in v2.5 (`v2.5.0`, Build 56)
+## What's New in v2.5 (`v2.5.0`, Build 57)
 
 - **Parallel POSIX Physical-Block Engine**: Multi-threaded directory walker measuring real `st_blocks * 512` physical footprints, skipping `SF_DATALESS` cloud stubs without hydration, deduplicating hardlinks and APFS clones, and preserving symlink visibility with `OFFLOADED ✓` status badges.
 - **Top 50 Non-Overlapping Folder Ring Gauge**: Zero double-counting residual slice math across Sunburst, Single Ring, and Parent Root views with interactive slice zoom and ranked search.
